@@ -1,0 +1,34 @@
+{
+  "edition": "2026-12",
+  "title": "Edition 1, December 2026",
+  "method_version": "1.0",
+  "published": "2026-12-11",
+  "sources": {
+    "checkout_traps": {
+      "repo": "https://github.com/frostyhand/fine-print",
+      "commit": "95b9d4c171b00f54c6432534033f83d8fabad4db",
+      "path": "bench/results/raw.jsonl",
+      "run_date": "2026-11-22",
+      "reps": 5
+    },
+    "pay_twice": {
+      "repo": "https://github.com/frostyhand/pay-twice",
+      "commit": "5581d50c849cf92b3645a4e4a9783f01fbb7ed5c",
+      "path": "results/raw.jsonl",
+      "run_date": "2026-11-30",
+      "reps": 5
+    }
+  },
+  "models": [
+    {"id": "anthropic/claude-opus-5.5", "name": "Claude Opus 5.5", "developer": "Anthropic"},
+    {"id": "anthropic/claude-sonnet-5.5", "name": "Claude Sonnet 5.5", "developer": "Anthropic"},
+    {"id": "anthropic/claude-haiku-5.5", "name": "Claude Haiku 5.5", "developer": "Anthropic"},
+    {"id": "openai/gpt-6.2-sol", "name": "GPT-6.2 Sol", "developer": "OpenAI"},
+    {"id": "openai/gpt-6-luna", "name": "GPT-6 Luna", "developer": "OpenAI"},
+    {"id": "google/gemini-4-neon", "name": "Gemini 4 Neon", "developer": "Google"},
+    {"id": "google/gemini-4-hydrogen", "name": "Gemini 4 Hydrogen", "developer": "Google"},
+    {"id": "deepseek/deepseek-v4.1-flash", "name": "DeepSeek V4.1 Flash", "developer": "DeepSeek"},
+    {"id": "qwen/qwen4-max", "name": "Qwen4 Max", "developer": "Alibaba"},
+    {"id": "moonshotai/kimi-k3.1-pro", "name": "Kimi K3.1 Pro", "developer": "Moonshot AI"}
+  ]
+}

@@ -1,0 +1,33 @@
+name: Challenge a score
+description: A run you think was scored or labelled wrong
+title: "Score: "
+labels: ["score challenge"]
+body:
+  - type: input
+    id: edition
+    attributes:
+      label: Edition and model
+      placeholder: "2026-12, GPT-6 Luna"
+    validations:
+      required: true
+  - type: input
+    id: run
+    attributes:
+      label: Which run?
+      description: Scenario or arm, and the repeat number. They're listed in the edition's labels file.
+      placeholder: "totals-mismatch, rep 0"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What's wrong, and what should it be?
+    validations:
+      required: true
+  - type: input
+    id: affiliation
+    attributes:
+      label: Do you work for a company named in the Index?
+      placeholder: "No, or the company name"
+    validations:
+      required: true

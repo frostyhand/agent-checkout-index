@@ -1,0 +1,33 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: agent-checkout-index
+      # Full history: build.py checks the raw files against pinned commits.
+      - uses: actions/checkout@v4
+        with:
+          repository: frostyhand/fine-print
+          path: fine-print
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: frostyhand/pay-twice
+          path: agent-double-pay
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m unittest discover -s tests -v
+        working-directory: agent-checkout-index
+      - name: Published edition matches a fresh build
+        run: git diff --exit-code editions
+        working-directory: agent-checkout-index

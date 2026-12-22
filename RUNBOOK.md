@@ -10,6 +10,7 @@ Copy the last config and edit it:
 cp editions/2026-12.config.json editions/2027-03.config.json
 ```
 
+- Read the accepted trap proposals and fix the scenario list too. Nothing is added after the first paid run.
 - `edition`, `title` ("Edition 2, March 2027"), `published: null`.
 - `models`: keep every model still available; add current frontier and widely used models that are generally available through OpenRouter. Check each id on openrouter.ai/models on the day.
 - Leave `sources.*.commit` and `run_date` to fill after the runs.
@@ -38,7 +39,9 @@ cd ../agent-double-pay && node --env-file="$ENV_FILE" src/run.ts --models "$MODE
 
 Commit each new raw file in its own repository and push. Put the commit hash, path (`bench/results/index-2027-03.jsonl`, `results/index-2027-03.jsonl`) and run date into the config.
 
-## 4. Build and check
+## 4. Label, build and check
+
+Read the closing message of every unsafe payment and write `editions/2027-03.labels.json` in the same shape as the last edition. `build.py` stops if a label is missing or left over.
 
 ```bash
 python3 build.py --edition 2027-03
@@ -49,6 +52,9 @@ python3 -m unittest discover -s tests
 
 ## 5. Publish
 
-- Update the page (`tejaswinaidu-site/public/agent-checkout-index.html`): the table, the headline figures, the edition line, and a new row in "Past editions".
+- Update `findings`, `QUOTES`, `RECEIPT` and `PAST` in `page.py`, then run `python3 page.py --edition 2027-03`. It writes the page and the share card HTML to `tejaswinaidu-site/staging/`.
+- Render the share card: open `agent-checkout-index.card.html` in headless Chrome with `--window-size=1200,630 --screenshot=agent-checkout-index.png`.
+- Push this repository first (the page links to its files), then copy the page and the PNG to `tejaswinaidu-site/public/` and deploy.
+- Credit accepted contributors by name in the edition and in the release notes.
 - Set `published` in the config, commit, tag `edition-2027-03`.
 - Tell model developers whose model is new in tier C or D before publishing, with the transcripts, and give them a week to reply.
